@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect } from 'react';
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
+import ScrollProgress from './components/ScrollProgress';
 import HomePage from './pages/HomePage';
 
 const BlogListPage = lazy(() => import('./pages/BlogListPage'));
@@ -28,6 +29,7 @@ export default function App() {
     <BrowserRouter>
       <ScrollToTop />
       <div className="flex min-h-screen flex-col bg-[#090B10] text-slate-100">
+        <ScrollProgress />
         <Navbar />
         <main className="flex-1">
           <Suspense fallback={<PageLoader />}>

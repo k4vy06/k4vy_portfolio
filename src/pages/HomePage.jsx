@@ -44,6 +44,14 @@ const pillarStyles = {
 
 export default function HomePage() {
   const [copied, setCopied] = useState(false);
+  const [cursor, setCursor] = useState({ x: 50, y: 18 });
+
+  const handleHeroPointerMove = (e) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = ((e.clientX - rect.left) / rect.width) * 100;
+    const y = ((e.clientY - rect.top) / rect.height) * 100;
+    setCursor({ x, y });
+  };
 
   useSeo({
     title: 'Kavya Dhengare (k4vy) — CSE Student, AI Enthusiast & Graphic Designer',
@@ -65,10 +73,20 @@ export default function HomePage() {
   };
 
   return (
-    <div className="relative overflow-hidden">
-      {/* Background Texture */}
+    <div
+      className="relative overflow-hidden"
+      onMouseMove={handleHeroPointerMove}
+    >
+      {/* Background Texture & Interactive Cursor Spotlight */}
       <div className="pointer-events-none absolute inset-0 bg-grid-pattern opacity-70" />
       <div className="pointer-events-none absolute inset-x-0 top-0 h-[520px] bg-radial-glow" />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 transition-opacity duration-300"
+        style={{
+          background: `radial-gradient(560px circle at ${cursor.x}% ${cursor.y}%, rgba(244, 63, 94, 0.08), rgba(56, 189, 248, 0.03) 40%, transparent 70%)`,
+        }}
+      />
 
       {/* Hero Section */}
       <section className="relative mx-auto max-w-6xl px-4 pb-20 pt-14 sm:px-6 sm:pt-20">

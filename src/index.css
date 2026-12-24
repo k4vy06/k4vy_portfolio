@@ -27,11 +27,18 @@
 
 .bg-radial-glow {
   background: radial-gradient(
-    65% 50% at 50% 0%,
-    rgba(56, 189, 248, 0.12) 0%,
-    rgba(129, 140, 248, 0.05) 45%,
+    65% 55% at 65% 10%,
+    rgba(244, 63, 94, 0.14) 0%,
+    rgba(56, 189, 248, 0.06) 45%,
     transparent 100%
   );
+}
+
+.text-gradient-ember {
+  background: linear-gradient(135deg, #ffffff 25%, #fda4af 70%, #fb7185 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 @keyframes floatSlow {

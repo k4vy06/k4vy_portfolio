@@ -22,10 +22,22 @@ import AnimatedMascot from '../components/AnimatedMascot';
 import { profile, pillars, experiences, techStack } from '../data/portfolioData';
 import { blogPosts } from '../data/blogPosts';
 
-const pillarIcons = {
-  ai: Cpu,
-  design: Palette,
-  community: Users,
+const pillarStyles = {
+  ai: {
+    icon: Cpu,
+    iconBox: 'border-sky-400/25 bg-sky-400/10 text-sky-400 group-hover:bg-sky-400/20',
+    cardHover: 'hover:border-sky-400/45',
+  },
+  design: {
+    icon: Palette,
+    iconBox: 'border-rose-500/30 bg-rose-500/10 text-rose-400 group-hover:bg-rose-500/20',
+    cardHover: 'hover:border-rose-500/45',
+  },
+  community: {
+    icon: Users,
+    iconBox: 'border-amber-400/25 bg-amber-400/10 text-amber-400 group-hover:bg-amber-400/20',
+    cardHover: 'hover:border-amber-400/45',
+  },
 };
 
 export default function HomePage() {
@@ -60,13 +72,13 @@ export default function HomePage() {
       <section className="relative mx-auto max-w-6xl px-4 pb-20 pt-14 sm:px-6 sm:pt-20">
         <div className="grid items-center gap-12 lg:grid-cols-12">
           <div className="animate-fade-up lg:col-span-7">
-            <div className="inline-flex items-center gap-2 rounded-full border border-sky-400/25 bg-sky-400/10 px-3.5 py-1 text-xs font-medium text-sky-300">
-              <Sparkles className="h-3.5 w-3.5" />
+            <div className="inline-flex items-center gap-2 rounded-full border border-rose-500/30 bg-rose-500/10 px-3.5 py-1 text-xs font-medium text-rose-300">
+              <Sparkles className="h-3.5 w-3.5 text-rose-400" />
               <span>Open to collaborations &amp; tech communities</span>
             </div>
 
             <h1 className="mt-6 font-display text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-6xl">
-              {profile.name}
+              Kavya <span className="text-gradient-ember">Dhengare</span>
             </h1>
 
             <p className="mt-4 font-mono text-sm font-medium text-sky-400 sm:text-base">
@@ -84,7 +96,7 @@ export default function HomePage() {
             <div className="mt-8 flex flex-wrap items-center gap-3.5">
               <Link
                 to="/blog"
-                className="inline-flex items-center gap-2 rounded-xl bg-sky-400 px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-sky-300"
+                className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-rose-500 to-rose-400 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-rose-500/20 transition hover:from-rose-400 hover:to-rose-300"
               >
                 <BookOpen className="h-4 w-4" />
                 Read Technical Blog
@@ -93,9 +105,9 @@ export default function HomePage() {
 
               <a
                 href={`mailto:${profile.email}`}
-                className="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-[#11151E] px-5 py-3 text-sm font-medium text-slate-200 transition hover:border-sky-400/50 hover:text-white"
+                className="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-[#11151E] px-5 py-3 text-sm font-medium text-slate-200 transition hover:border-rose-400/50 hover:text-white"
               >
-                <Mail className="h-4 w-4 text-sky-400" />
+                <Mail className="h-4 w-4 text-rose-400" />
                 Email Me
               </a>
             </div>
@@ -214,13 +226,18 @@ export default function HomePage() {
 
         <div className="grid gap-6 md:grid-cols-3">
           {pillars.map((pillar) => {
-            const Icon = pillarIcons[pillar.id] || Code2;
+            const style = pillarStyles[pillar.id] || {
+              icon: Code2,
+              iconBox: 'border-sky-400/25 bg-sky-400/10 text-sky-400',
+              cardHover: 'hover:border-sky-400/40',
+            };
+            const Icon = style.icon;
             return (
               <div
                 key={pillar.id}
-                className="group rounded-2xl border border-slate-800/80 bg-[#11151E]/90 p-6 transition hover:border-sky-400/40"
+                className={`group rounded-2xl border border-slate-800/80 bg-[#11151E]/90 p-6 transition ${style.cardHover}`}
               >
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-sky-400/25 bg-sky-400/10 text-sky-400 transition group-hover:bg-sky-400/20">
+                <div className={`flex h-11 w-11 items-center justify-center rounded-xl border transition ${style.iconBox}`}>
                   <Icon className="h-5 w-5" />
                 </div>
                 <h3 className="mt-5 font-display text-lg font-semibold text-white">
@@ -273,16 +290,17 @@ export default function HomePage() {
           </h2>
         </div>
 
-        <div className="space-y-6">
+        <div className="relative space-y-6 before:absolute before:bottom-6 before:left-5 before:top-6 before:hidden before:w-px before:bg-gradient-to-b before:from-rose-500/60 before:via-sky-400/40 before:to-transparent md:pl-12 md:before:block">
           {experiences.map((exp) => (
             <article
               key={exp.id}
-              className="rounded-2xl border border-slate-800/80 bg-[#11151E]/90 p-6 transition hover:border-slate-700 sm:p-8"
+              className="relative rounded-2xl border border-slate-800/80 bg-[#11151E]/90 p-6 transition hover:border-rose-500/35 sm:p-8"
             >
+              <span className="absolute -left-[34px] top-8 hidden h-3 w-3 rounded-full border-2 border-rose-400 bg-[#090B10] shadow-[0_0_10px_rgba(244,63,94,0.8)] md:block" />
               <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-start">
                 <div>
                   <div className="flex flex-wrap items-center gap-2.5">
-                    <span className="rounded-full border border-sky-400/30 bg-sky-400/10 px-3 py-0.5 font-mono text-xs text-sky-300">
+                    <span className="rounded-full border border-rose-500/30 bg-rose-500/10 px-3 py-0.5 font-mono text-xs text-rose-300">
                       {exp.badge}
                     </span>
                     <span className="font-mono text-xs text-slate-400">
@@ -387,10 +405,11 @@ export default function HomePage() {
 
       {/* Contact / Connect Section */}
       <section id="contact" className="relative mx-auto max-w-6xl px-4 pb-24 pt-12 sm:px-6">
-        <div className="rounded-3xl border border-slate-800/90 bg-gradient-to-br from-[#11151E] via-[#0E131D] to-[#090B10] p-8 sm:p-12">
-          <div className="grid items-center gap-8 lg:grid-cols-12">
+        <div className="relative overflow-hidden rounded-3xl border border-slate-800/90 bg-gradient-to-br from-[#17111A] via-[#10141F] to-[#090B10] p-8 sm:p-12">
+          <div className="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full bg-rose-500/10 blur-3xl" />
+          <div className="relative grid items-center gap-8 lg:grid-cols-12">
             <div className="lg:col-span-7">
-              <p className="font-mono text-xs uppercase tracking-widest text-sky-400">
+              <p className="font-mono text-xs uppercase tracking-widest text-rose-400">
                 Let&apos;s Connect
               </p>
               <h2 className="mt-2 font-display text-2xl font-bold text-white sm:text-3xl">

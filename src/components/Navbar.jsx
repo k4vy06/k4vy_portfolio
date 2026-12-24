@@ -28,12 +28,12 @@ export default function Navbar() {
           className="group flex items-center gap-2.5 text-slate-100 focus:outline-none"
           aria-label="Kavya Dhengare Home"
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-sky-400/30 bg-sky-400/10 text-sky-400 transition group-hover:border-sky-400/60 group-hover:bg-sky-400/20">
+          <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-rose-500/35 bg-rose-500/10 text-rose-400 transition group-hover:border-rose-400/60 group-hover:bg-rose-500/20">
             <Terminal className="h-4 w-4" />
           </span>
           <div className="flex flex-col leading-none">
             <span className="font-display text-base font-bold tracking-tight">
-              k4vy<span className="text-sky-400">.</span>
+              k4vy<span className="text-rose-400">.</span>
             </span>
             <span className="font-mono text-[10px] text-slate-400">
               Kavya Dhengare
@@ -47,7 +47,7 @@ export default function Navbar() {
             end
             className={({ isActive }) =>
               `text-sm font-medium transition ${
-                isActive ? 'text-sky-400' : 'text-slate-300 hover:text-white'
+                isActive ? 'text-rose-400' : 'text-slate-300 hover:text-white'
               }`
             }
           >
@@ -64,7 +64,7 @@ export default function Navbar() {
             to="/blog"
             className={({ isActive }) =>
               `text-sm font-medium transition ${
-                isActive ? 'text-sky-400' : 'text-slate-300 hover:text-white'
+                isActive ? 'text-rose-400' : 'text-slate-300 hover:text-white'
               }`
             }
           >

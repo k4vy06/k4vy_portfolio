@@ -11,7 +11,7 @@ export default function Footer() {
         <div>
           <p className="font-display text-base font-semibold text-slate-100">
             {profile.name}{' '}
-            <span className="font-mono text-xs font-normal text-sky-400">
+            <span className="font-mono text-xs font-normal text-rose-400">
               ({profile.handle})
             </span>
           </p>

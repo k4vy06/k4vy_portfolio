@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
@@ -21,6 +21,8 @@ import { useSeo } from '../hooks/useSeo';
 import AnimatedMascot from '../components/AnimatedMascot';
 import { profile, pillars, experiences, techStack } from '../data/portfolioData';
 import { blogPosts } from '../data/blogPosts';
+
+const ProjectExeShowcase = lazy(() => import('../components/ProjectExeShowcase'));
 
 const pillarStyles = {
   ai: {
@@ -475,6 +477,17 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* Remotion Motion Clip Showcase */}
+      <Suspense
+        fallback={
+          <div className="mx-auto max-w-6xl px-4 pb-20 sm:px-6">
+            <div className="aspect-video w-full animate-pulse rounded-3xl border border-slate-800 bg-[#07090E]" />
+          </div>
+        }
+      >
+        <ProjectExeShowcase />
+      </Suspense>
     </div>
   );
 }

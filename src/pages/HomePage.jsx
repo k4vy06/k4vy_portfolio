@@ -18,6 +18,7 @@ import {
   Users,
 } from 'lucide-react';
 import { useSeo } from '../hooks/useSeo';
+import AnimatedMascot from '../components/AnimatedMascot';
 import { profile, pillars, experiences, techStack } from '../data/portfolioData';
 import { blogPosts } from '../data/blogPosts';
 
@@ -56,9 +57,9 @@ export default function HomePage() {
       <div className="pointer-events-none absolute inset-x-0 top-0 h-[520px] bg-radial-glow" />
 
       {/* Hero Section */}
-      <section className="relative mx-auto max-w-6xl px-4 pb-20 pt-16 sm:px-6 sm:pt-24">
+      <section className="relative mx-auto max-w-6xl px-4 pb-20 pt-14 sm:px-6 sm:pt-20">
         <div className="grid items-center gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-7">
+          <div className="animate-fade-up lg:col-span-7">
             <div className="inline-flex items-center gap-2 rounded-full border border-sky-400/25 bg-sky-400/10 px-3.5 py-1 text-xs font-medium text-sky-300">
               <Sparkles className="h-3.5 w-3.5" />
               <span>Open to collaborations &amp; tech communities</span>
@@ -133,10 +134,12 @@ export default function HomePage() {
             </div>
           </div>
 
-          {/* Right Editorial Terminal Card */}
-          <div className="lg:col-span-5">
+          {/* Right Editorial Mascot + Terminal Stack */}
+          <div className="animate-fade-up space-y-5 lg:col-span-5" style={{ animationDelay: '120ms' }}>
+            <AnimatedMascot />
+
             <div className="rounded-2xl border border-slate-800/90 bg-[#11151E]/95 p-5 shadow-2xl shadow-sky-950/20 backdrop-blur">
-              <div className="flex items-center justify-between border-b border-slate-800/80 pb-3.5">
+              <div className="flex items-center justify-between border-b border-slate-800/80 pb-3">
                 <div className="flex items-center gap-2">
                   <span className="h-2.5 w-2.5 rounded-full bg-rose-500/80" />
                   <span className="h-2.5 w-2.5 rounded-full bg-amber-400/80" />
@@ -147,18 +150,11 @@ export default function HomePage() {
                 </span>
               </div>
 
-              <div className="mt-4 space-y-3 font-mono text-xs leading-relaxed sm:text-sm">
+              <div className="mt-3.5 space-y-2.5 font-mono text-xs leading-relaxed">
                 <p className="text-slate-400">
-                  <span className="text-sky-400">$</span> whoami
-                </p>
-                <p className="text-slate-200">
-                  Kavya Dhengare · CSE Undergrad @ SBJITMR
-                </p>
-
-                <p className="pt-1 text-slate-400">
                   <span className="text-sky-400">$</span> cat roles.json
                 </p>
-                <div className="rounded-xl border border-slate-800/80 bg-[#090B10] p-3.5 text-xs text-slate-300">
+                <div className="rounded-xl border border-slate-800/80 bg-[#090B10] p-3 text-xs text-slate-300">
                   <p>{'{'}</p>
                   <p className="pl-3">
                     <span className="text-indigo-300">"microsoft"</span>:{' '}
@@ -183,7 +179,7 @@ export default function HomePage() {
                   <p>{'}'}</p>
                 </div>
 
-                <div className="flex items-center justify-between pt-2 text-xs text-slate-400">
+                <div className="flex items-center justify-between pt-1 text-xs text-slate-400">
                   <span className="inline-flex items-center gap-1.5">
                     <MapPin className="h-3.5 w-3.5 text-sky-400" />
                     {profile.location}

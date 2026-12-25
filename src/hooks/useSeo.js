@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 
-const SITE_URL = 'https://k4vy.vercel.app';
+const SITE_URL = 'https://k4vyportfolio.vercel.app';
 const DEFAULT_IMAGE = `${SITE_URL}/images/blog/llm-tokens-attention.jpg`;
 
 function setMetaTag(attrName, attrValue, content) {

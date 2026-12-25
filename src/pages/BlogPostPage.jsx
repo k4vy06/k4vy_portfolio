@@ -26,13 +26,13 @@ export default function BlogPostPage() {
       '@type': 'BlogPosting',
       headline: post.title,
       description: post.excerpt,
-      image: `https://k4vy.vercel.app${post.coverImage}`,
+      image: `https://k4vyportfolio.vercel.app${post.coverImage}`,
       datePublished: post.publishedAt,
       dateModified: post.publishedAt,
       author: {
         '@type': 'Person',
         name: profile.name,
-        url: 'https://k4vy.vercel.app/',
+        url: 'https://k4vyportfolio.vercel.app/',
       },
       publisher: {
         '@type': 'Person',
@@ -40,7 +40,7 @@ export default function BlogPostPage() {
       },
       mainEntityOfPage: {
         '@type': 'WebPage',
-        '@id': `https://k4vy.vercel.app/blog/${post.slug}`,
+        '@id': `https://k4vyportfolio.vercel.app/blog/${post.slug}`,
       },
     };
   }, [post]);

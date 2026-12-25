@@ -3,10 +3,12 @@ import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import ScrollProgress from './components/ScrollProgress';
+import CookieBanner from './components/CookieBanner';
 import HomePage from './pages/HomePage';
 
 const BlogListPage = lazy(() => import('./pages/BlogListPage'));
 const BlogPostPage = lazy(() => import('./pages/BlogPostPage'));
+const LegalPage = lazy(() => import('./pages/LegalPage'));
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -37,11 +39,15 @@ export default function App() {
               <Route path="/" element={<HomePage />} />
               <Route path="/blog" element={<BlogListPage />} />
               <Route path="/blog/:slug" element={<BlogPostPage />} />
+              <Route path="/privacy" element={<LegalPage type="privacy" />} />
+              <Route path="/cookies" element={<LegalPage type="cookies" />} />
+              <Route path="/terms" element={<LegalPage type="terms" />} />
               <Route path="*" element={<HomePage />} />
             </Routes>
           </Suspense>
         </main>
         <Footer />
+        <CookieBanner />
       </div>
     </BrowserRouter>
   );

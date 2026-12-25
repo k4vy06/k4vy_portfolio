@@ -68,8 +68,23 @@ export default function Footer() {
         </div>
       </div>
 
-      <div className="border-t border-slate-900 px-4 py-4 text-center text-xs text-slate-500">
-        © {year} {profile.name}. Built with React, Tailwind CSS &amp; curiosity.
+      <div className="border-t border-slate-900 px-4 py-4">
+        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 text-xs text-slate-500 sm:flex-row">
+          <p>
+            © {year} {profile.name}. Built with React, Tailwind CSS &amp; curiosity.
+          </p>
+          <div className="flex flex-wrap items-center justify-center gap-4">
+            <Link to="/privacy" className="transition hover:text-rose-400">
+              Privacy Policy
+            </Link>
+            <Link to="/cookies" className="transition hover:text-rose-400">
+              Cookies Policy
+            </Link>
+            <Link to="/terms" className="transition hover:text-rose-400">
+              Terms &amp; Conditions
+            </Link>
+          </div>
+        </div>
       </div>
     </footer>
   );
